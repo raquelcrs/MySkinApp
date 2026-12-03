@@ -7,7 +7,7 @@
 
 import Foundation
 import CoreGraphics
-
+//adfadf
 // controlam o comportamento do algoritmo
 let limiteDescarte: Double = 6.0     // ΔE acima disso, em relação à mediana das outras, descarta a região
 let minimoDeRegioes = 2              // regioes minimas que deve ser usado
