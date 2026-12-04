@@ -19,7 +19,7 @@ final class POC4ViewModel {
     var medindo = false
     var liberado = true
     var texto = "aponte a camera frontal para o rosto e toque em medir"
-    var imgaem: UIImage?
+    var imagem: UIImage?
     
     private let numeroDeQuadros = 8
     
@@ -31,7 +31,7 @@ final class POC4ViewModel {
         }
         do {
             try camera.configurar()
-            camera.inicar()
+            camera.iniciar()
             pronto = true
         } catch {
             texto = "Erro ao configurar a camera: \(error)"
@@ -48,10 +48,10 @@ final class POC4ViewModel {
     
     func medir() {
         guard pronto, !medindo else {return}
-        medindi = true
+        medindo = true
         texto = "Medindo..."
-        let modo = self.modo
-        camera.pedirQuadros(numeroDeQuadros) {[waek self] quadros in
+        let modo = self.mode
+        camera.pedirQuadros(numeroDeQuadros) {[weak self] quadros in
             let r = processarQuadros(quadros, modo: modo)
             Task {@MainActor in
                 self?.texto = r.texto
@@ -59,5 +59,3 @@ final class POC4ViewModel {
                 self?.medindo = false}}
             }
         }
-    }
-}

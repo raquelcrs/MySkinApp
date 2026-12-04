@@ -29,7 +29,7 @@ struct ContentView: View {
 
     private var painel: some View {
         VStack(spacing: 10) {
-            Picker("Regiões", selection: Bindable(vm).modo) {
+            Picker("Regiões", selection: Bindable(vm).mode) {
                 ForEach(ModoRegioes.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
